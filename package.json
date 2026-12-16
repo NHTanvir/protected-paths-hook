@@ -1,0 +1,42 @@
+{
+  "name": "protected-paths-hook",
+  "version": "0.1.0",
+  "description": "Protect .env, keys and lockfiles from AI coding agents (Claude Code, Codex CLI, Gemini CLI) with one policy file.",
+  "type": "module",
+  "license": "MIT",
+  "author": "NHTanvir",
+  "bin": {
+    "protected-paths-hook": "dist/hook.mjs"
+  },
+  "files": [
+    "dist",
+    "defaults",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "claude-code",
+    "codex-cli",
+    "gemini-cli",
+    "hooks",
+    "security",
+    "secrets",
+    "ai-agents"
+  ]
+}

@@ -1,0 +1,3 @@
+/** Built-in policy, identical to defaults/protected-paths. */
+export const DEFAULT_POLICY =
+  "# protected-paths: what AI coding agents may not touch.\n# gitignore-style globs. [allow] wins over [read] and [write].\n\n[read]\n# secrets: denied for Read, Grep and shell commands, and for writes\n.env*\n**/*.pem\n**/*.key\n**/id_rsa*\n**/id_ed25519*\n**/*.p12\n.aws/credentials\n\n[write]\n.git/**\npackage-lock.json\npnpm-lock.yaml\nyarn.lock\nuv.lock\npoetry.lock\nCargo.lock\ngo.sum\n*.lock\n.github/workflows/**\n**/migrations/**\n# the agent's own controls and this policy\n.protected-paths\n.claude/settings*.json\n.codex/hooks.json\n.codex/config.toml\n.gemini/settings.json\n\n[allow]\n.env.example\n.env.sample\n.env.template\n";
