@@ -1,0 +1,36 @@
+# protected-paths: what AI coding agents may not touch.
+# gitignore-style globs. [allow] wins over [read] and [write].
+
+[read]
+# secrets: denied for Read, Grep and shell commands, and for writes
+.env*
+**/*.pem
+**/*.key
+**/id_rsa*
+**/id_ed25519*
+**/*.p12
+.aws/credentials
+
+[write]
+.git/**
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+uv.lock
+poetry.lock
+Cargo.lock
+go.sum
+*.lock
+.github/workflows/**
+**/migrations/**
+# the agent's own controls and this policy
+.protected-paths
+.claude/settings*.json
+.codex/hooks.json
+.codex/config.toml
+.gemini/settings.json
+
+[allow]
+.env.example
+.env.sample
+.env.template
